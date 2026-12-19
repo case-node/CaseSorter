@@ -1,8 +1,3 @@
-
----
-
-## 2. CaseSorter (`README.md`)
-
 ```markdown
 # CASE SORTER
 
