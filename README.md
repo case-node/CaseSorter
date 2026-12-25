@@ -1,15 +1,16 @@
-[casesorter-readme.md](https://github.com/user-attachments/files/36599241/casesorter-readme.md)
-# CASE SORTER
+# CASE SORTER v2.0
 
-A zero-dependency Windows Downloads organizer built with Python's standard library and Tkinter. Sweeps cluttered folders into clean categories with a dark-cyan cyberpunk UI.
+A zero-dependency Windows file organizer built with Python's standard library and Tkinter. Upgraded with a `netrecon`-inspired neon cyan & purple cyber-ops UI, interactive preview table, one-click Undo rollback, custom category rules, SHA-256 duplicate detection, and optional Watch mode.
 
-## Features
+## What's New in v2.0
 
-* **Automatic Categorization:** Sorts loose files into `Installers`, `Archives`, `Images`, `Videos`, `Audio`, `Documents`, `Code`, and `Other`.
-* **Dry Run / Preview:** Review every planned file move before touching your filesystem.
-* **Safe Duplicate Handling:** Never overwrites existing files—automatically appends `_1`, `_2`, etc., if a filename collision occurs.
-* **Stale File Flagging:** Highlights files that have gone untouched for 30+ days directly in the log.
-* **Custom Target Folder:** Defaults to `Downloads`, with a folder picker to organize any directory.
+* **Neon Cyber-Ops UI (`netrecon` Style):** Windows 10/11 dark DWM titlebar, 4 bracketed HUD cards (Files Scanned, Queued to Move, Stale Files, Exact Duplicates), segmented view tabs (`Preview & Sort`, `Category Rules`, `Activity Log`), quick-filter chips, and toggleable plain-English hover hints.
+* **Interactive Preview & Per-File Toggling:** Review every file's planned destination, size, age, and flags before moving—and exclude individual files with a click.
+* **One-Click Undo Rollback:** Every sort writes a persistent move journal (`sorter_undo.json`) so you can safely restore files to their original locations and remove empty created folders anytime.
+* **Customizable Category Rules:** Add, edit, or delete extension-to-folder mappings right in the UI (`sorter_rules.json`), with one-click Reset Defaults.
+* **SHA-256 Duplicate Detection:** Identifies exact duplicate files by size + content hash, with an option to isolate copies into `_Duplicates/`.
+* **Stale Quarantine & Date Subgrouping:** Configurable stale-day threshold with optional routing into `_Stale/` and optional `Category/YYYY-MM/` date subfolders.
+* **Folder Watch Mode:** Optional background watcher that organizes newly settled files every 10 seconds while safely skipping in-progress browser downloads (`.crdownload`, `.part`, `.tmp`).
 
 ## Requirements
 
@@ -17,6 +18,8 @@ A zero-dependency Windows Downloads organizer built with Python's standard libra
 * Python 3.12+ (Standard Library only)
 
 ## Run from Source
+
+Keep `sorter_gui.pyw` and `case_theme.py` in the same folder:
 
 ```powershell
 py sorter_gui.pyw
@@ -27,5 +30,5 @@ py sorter_gui.pyw
 Requires `pyinstaller` (`py -m pip install pyinstaller`):
 
 ```powershell
-py -m PyInstaller --onefile --windowed --icon="sorter.ico" --add-data "sorter.ico;." --name "CaseSorter" sorter_gui.pyw
+py -m PyInstaller --onefile --windowed --icon="sorter.ico" --add-data "sorter.ico;." --hidden-import case_theme --name "CaseSorter" sorter_gui.pyw
 ```
